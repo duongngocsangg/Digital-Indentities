@@ -1,0 +1,62 @@
+---
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+---
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+    <title>Admin — Identities & Items</title>
+    <link rel="stylesheet" href="/styles/global.css" />
+  </head>
+  <body>
+    <Header />
+    <main class="container">
+      <div class="card">
+        <h2>Admin Console</h2>
+        <p class="muted">Demo admin — local auth stored in browser.</p>
+
+        <div id="adminAuthArea" style="display:flex;gap:8px;align-items:center;margin-bottom:12px">
+          <input id="adminPass" type="password" class="input" placeholder="Admin password (demo)" style="width:240px" />
+          <button id="adminLoginBtn" class="btn btn-primary">Login</button>
+          <button id="adminSetBtn" class="btn btn-ghost">Set/Reset Password</button>
+          <div id="adminStatus" style="margin-left:12px"></div>
+        </div>
+
+        <div id="adminControls" style="display:none;">
+          <div style="display:flex;gap:8px;align-items:center;margin-bottom:12px">
+            <div style="display:flex;gap:6px">
+              <button id="tabUsers" class="btn btn-ghost active">Users</button>
+              <button id="tabItems" class="btn btn-ghost">Items</button>
+            </div>
+            <input id="searchInput" type="text" class="input" placeholder="Search address/name/email/item/owner..." style="flex:1" />
+            <button id="refreshBtn" class="btn btn-ghost">Refresh</button>
+            <button id="exportCsvBtn" class="btn btn-ghost">Export CSV</button>
+            <button id="importJsonBtn" class="btn btn-ghost">Import JSON</button>
+            <input id="importFile" type="file" accept="application/json" style="display:none" />
+          </div>
+          <div id="listContainer"></div>
+          <div id="pagination" style="margin-top:12px"></div>
+        </div>
+      </div>
+
+      <div style="margin-top:12px;display:flex;gap:8px;align-items:center">
+        <button id="bulkVerifyBtn" class="btn btn-ghost">Bulk Verify Selected</button>
+        <button id="bulkRevokeBtn" class="btn btn-ghost">Bulk Revoke Selected</button>
+        <button id="viewHistoryBtn" class="btn btn-ghost">View Activity History</button>
+      </div>
+
+      <div class="card">
+        <h3>Notes</h3>
+        <p class="muted">Actions modify local storage for demo. After deploying the smart contract, we will wire these to on‑chain calls requiring admin signing.</p>
+      </div>
+    </main>
+
+    <Footer />
+    <script src="/scripts/nav-active.js" defer></script>
+    <script type="module" src="/scripts/identities.js"></script>
+    <!-- load page-specific initializer -->
+    <script type="module" src="/scripts/admin-page.js"></script>
+  </body>
+</html>

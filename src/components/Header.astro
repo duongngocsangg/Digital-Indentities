@@ -1,0 +1,20 @@
+---
+const { title = "Digital Identities" } = Astro.props;
+---
+<header class="site-header">
+  <div class="inner">
+    <div class="brand">
+      <div class="brand-badge">DI</div>
+      <div>
+        <div class="brand-title">{title}</div>
+        <div style="font-size:12px;color:var(--muted)">Demo — Digital Identity on Soroban</div>
+      </div>
+    </div>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="/">Home</a>
+      <a href="/register">Register</a>
+      <a href="/admin">Admin</a>
+      <a href="/identity" style="margin-left:8px">Contract</a>
+    </nav>
+  </div>
+</header>

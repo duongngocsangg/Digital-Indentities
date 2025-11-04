@@ -6,9 +6,13 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "build:contract": "cd contracts/digital_identity && node ../../scripts/ensure-soroban.js && soroban build",
+    "deploy:contract:local": "cd contracts/digital_identity && node ../../scripts/deploy.js local",
+    "deploy:contract:testnet": "cd contracts/digital_identity && node ../../scripts/deploy.js testnet"
   },
   "dependencies": {
+    "@stellar/stellar-sdk": "^14.2.0",
     "astro": "^5.14.6"
   }
 }

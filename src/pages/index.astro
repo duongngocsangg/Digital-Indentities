@@ -1,11 +1,45 @@
 ---
-import Welcome from '../components/Welcome.astro';
-import Layout from '../layouts/Layout.astro';
-
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
 ---
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+    <title>Digital Identities</title>
+    <link rel="stylesheet" href="/styles/global.css" />
+  </head>
+  <body>
+    <Header title="Digital Identities" />
+    <main class="container">
+      <section class="card hero">
+        <div>
+          <h2 style="margin:0">Quản lý Digital Identities</h2>
+          <p class="small" style="color:var(--muted);margin:8px 0 0 0">Demo app to manage identities locally and later via Soroban smart contract.</p>
+          <div style="margin-top:14px">
+            <a class="btn btn-primary" href="/register">Create Identity</a>
+            <a class="btn btn-ghost" href="/admin" style="margin-left:8px">Admin Console</a>
+          </div>
+        </div>
+        <div style="min-width:220px;text-align:right;color:var(--muted)">
+          <div style="font-weight:600">Status</div>
+          <div style="margin-top:8px">Contract: <code style="font-size:13px">not deployed</code></div>
+        </div>
+      </section>
 
-<Layout>
-	<Welcome />
-</Layout>
+      <section class="card">
+        <h3 style="margin-top:0">How it works</h3>
+        <ol style="margin:8px 0 0 18px;color:var(--muted)">
+          <li>Register identities locally (demo)</li>
+          <li>Admin can verify/revoke identities</li>
+          <li>Later integrate with Soroban contract for on-chain operations</li>
+        </ol>
+      </section>
+    </main>
+
+    <Footer />
+    <script src="/scripts/nav-active.js" defer></script>
+    <script type="module" src="/scripts/identities.js"></script>
+  </body>
+</html>

@@ -1,0 +1,62 @@
+---
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+---
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+    <title>Register Item</title>
+    <link rel="stylesheet" href="/styles/global.css" />
+  </head>
+  <body>
+    <Header />
+    <main class="container">
+      <section class="card" style="max-width:760px;margin:0 auto;">
+        <h2 style="margin-top:0">Đăng ký Vật phẩm (Item)</h2>
+        <form id="itemForm" novalidate>
+          <div class="form-row">
+            <label class="small">Item ID (unique)</label>
+            <input id="itemId" name="itemId" class="input" required />
+          </div>
+          <div class="form-row">
+            <label class="small">Owner Address</label>
+            <input id="itemOwner" name="itemOwner" class="input" required />
+          </div>
+          <div class="form-row">
+            <label class="small">Item Name</label>
+            <input id="itemName" name="itemName" class="input" required />
+          </div>
+          <div class="form-row">
+            <label class="small">Metadata (description / URL)</label>
+            <input id="itemMeta" name="itemMeta" class="input" />
+          </div>
+          <div style="display:flex;gap:8px;align-items:center">
+            <button type="submit" class="btn btn-primary">Register Item (local)</button>
+            <div id="msgItem" style="margin-left:12px;color:var(--muted)"></div>
+          </div>
+        </form>
+      </section>
+      <section class="card" style="max-width:760px;margin:16px auto;">
+        <h3>Transfer Item (chuyển quyền sở hữu)</h3>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <input id="transferItemId" class="input" placeholder="Item ID" />
+          <input id="transferNewOwner" class="input" placeholder="New Owner Address" />
+          <button id="transferBtn" class="btn btn-primary">Transfer</button>
+          <div id="transferMsg" style="margin-left:12px;color:var(--muted)"></div>
+        </div>
+        <div style="margin-top:12px;">
+          <button id="genQrItemBtn" class="btn btn-ghost">Generate Item QR</button>
+          <img id="itemQrImg" alt="QR" style="display:none;margin-top:8px;border-radius:8px" />
+        </div>
+      </section>
+    </main>
+
+    <Footer />
+    <script src="/scripts/nav-active.js" defer></script>
+    <script type="module" src="/scripts/identities.js"></script>
+    <!-- load page-specific initializer (moved from inline) -->
+    <script type="module" src="/scripts/item-page.js"></script>
+  </body>
+</html>

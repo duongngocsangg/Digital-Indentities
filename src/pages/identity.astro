@@ -1,0 +1,37 @@
+---
+const CONTRACT_ID = "CDHUTCZ74SZPPJXV7ADYCHRNOL5FWQ67EZTLSGZMRVBMZZBP7KBRP2DW";
+const SERVER_URL = "https://soroban-testnet.stellar.org";
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Digital Identity (on Stellar)</title>
+    <link rel="stylesheet" href="/styles/global.css" />
+  </head>
+  <body>
+    <Header />
+    <main class="container">
+      <div class="card" id="identityRoot" data-contract-id={CONTRACT_ID} data-server-url={SERVER_URL}>
+        <h1 style="margin-top:0">🌐 Digital Identity (on Stellar)</h1>
+        <p><b>Contract ID:</b> <code>{CONTRACT_ID}</code></p>
+        <p><b>Soroban RPC:</b> <code>{SERVER_URL}</code></p>
+
+        <div style="margin-top:12px;">
+          <button id="checkRpcBtn" class="btn btn-primary">Check RPC Reachability</button>
+          <button id="openExplorerBtn" class="btn btn-ghost">Open Contract in Explorer</button>
+        </div>
+
+        <section style="margin-top:16px;">
+          <h3>Result</h3>
+          <div id="resultArea"><em>Click "Check RPC Reachability" to test the RPC endpoint.</em></div>
+        </section>
+      </div>
+    </main>
+    <Footer />
+    <script src="/scripts/nav-active.js" defer></script>
+    <script type="module" src="/scripts/identity-client.js"></script>
+  </body>
+</html>

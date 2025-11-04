@@ -22,3 +22,17 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+
+# Rust / cargo
+target/
+**/target/
+
+# wasm/artifacts
+*.wasm
+
+# Node
+node_modules/
+
+# local config / secrets
+.env
+.secret
